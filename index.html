@@ -7,72 +7,10 @@
     <!-- Google Fonts: Exo 2 for industrial look, Montserrat for clean accents -->
     <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;800&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <!-- Three.js Library -->
-    <script src="https://unpkg.com/three@0.145.0/build/three.min.js"></script>
-    <script src="https://unpkg.com/three@0.145.0/examples/js/loaders/GLTFLoader.js"></script>
-    <script src="https://unpkg.com/three@0.145.0/examples/js/controls/OrbitControls.js"></script>
-    <script src="https://unpkg.com/three@0.145.0/examples/js/environments/RoomEnvironment.js"></script>
-    <!-- Models Data Base64 -->
-    <script src="assets/models_data.js"></script>
+    <!-- Model Viewer -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
 </head>
 <body>
-    <div class="bg-parts-layer" aria-hidden="true">
-        <!-- Blueprint backgrounds -->
-        <div class="blueprint-bg">
-            <img src="assets/bg/engine.png" class="blueprint-img bp-engine" alt="">
-            <img src="assets/bg/transmission.png" class="blueprint-img bp-transmission" alt="">
-            <img src="assets/bg/suspension.png" class="blueprint-img bp-suspension" alt="">
-        </div>
-        <svg class="bg-part part-piston" viewBox="0 0 100 200" fill="none" stroke="#3B4654" stroke-width="1.5">
-            <path d="M30 180 L50 130 L70 180 Z" />
-            <rect x="35" y="110" width="30" height="20" rx="4" />
-            <rect x="45" y="60" width="10" height="50" />
-            <ellipse cx="50" cy="55" rx="12" ry="8" />
-            <circle cx="50" cy="55" r="4" />
-        </svg>
-        <svg class="bg-part part-shock" viewBox="0 0 80 220" fill="none" stroke="#3B4654" stroke-width="1.5">
-            <rect x="30" y="10" width="20" height="40" rx="4" />
-            <path d="M35 50 Q40 70 35 90 Q40 110 35 130 Q40 150 35 170" />
-            <path d="M45 50 Q40 70 45 90 Q40 110 45 130 Q40 150 45 170" />
-            <rect x="25" y="170" width="30" height="30" rx="6" />
-            <ellipse cx="40" cy="205" rx="15" ry="6" />
-        </svg>
-        <svg class="bg-part part-brake" viewBox="0 0 160 160" fill="none" stroke="#3B4654" stroke-width="1.5">
-            <circle cx="80" cy="80" r="60" />
-            <circle cx="80" cy="80" r="20" />
-            <rect x="70" y="10" width="20" height="25" rx="4" />
-            <rect x="70" y="125" width="20" height="25" rx="4" />
-            <rect x="10" y="70" width="25" height="20" rx="4" />
-            <rect x="125" y="70" width="25" height="20" rx="4" />
-            <path d="M110 40 L130 60 L130 100 L110 120" stroke-width="2" />
-        </svg>
-        <svg class="bg-part part-gear" viewBox="0 0 140 140" fill="none" stroke="#3B4654" stroke-width="1.5">
-            <circle cx="70" cy="70" r="45" />
-            <circle cx="70" cy="70" r="15" />
-            <rect x="65" y="10" width="10" height="20" rx="2" />
-            <rect x="65" y="110" width="10" height="20" rx="2" />
-            <rect x="10" y="65" width="20" height="10" rx="2" />
-            <rect x="110" y="65" width="20" height="10" rx="2" />
-            <rect x="25" y="25" width="10" height="20" rx="2" transform="rotate(45 30 35)" />
-            <rect x="105" y="25" width="10" height="20" rx="2" transform="rotate(-45 110 35)" />
-            <rect x="25" y="95" width="10" height="20" rx="2" transform="rotate(-45 30 105)" />
-            <rect x="105" y="95" width="10" height="20" rx="2" transform="rotate(45 110 105)" />
-        </svg>
-        <svg class="bg-part part-radiator" viewBox="0 0 180 120" fill="none" stroke="#3B4654" stroke-width="1.5">
-            <rect x="10" y="10" width="160" height="100" rx="8" />
-            <line x1="30" y1="10" x2="30" y2="110" />
-            <line x1="50" y1="10" x2="50" y2="110" />
-            <line x1="70" y1="10" x2="70" y2="110" />
-            <line x1="90" y1="10" x2="90" y2="110" />
-            <line x1="110" y1="10" x2="110" y2="110" />
-            <line x1="130" y1="10" x2="130" y2="110" />
-            <line x1="150" y1="10" x2="150" y2="110" />
-            <line x1="10" y1="30" x2="170" y2="30" />
-            <line x1="10" y1="50" x2="170" y2="50" />
-            <line x1="10" y1="70" x2="170" y2="70" />
-            <line x1="10" y1="90" x2="170" y2="90" />
-        </svg>
-    </div>
     <!-- Overlay for noise/industrial texture -->
     <div class="noise-overlay"></div>
 
@@ -126,50 +64,58 @@
 
         <!-- Services with 3D Models -->
         <section id="services" class="services">
-            <div class="container">
+            <!-- Holographic background -->
+            <model-viewer class="section-bg-model" src="assets/radiator.glb" auto-rotate rotation-per-second="15deg" disable-zoom interaction-prompt="none" loading="lazy" aria-hidden="true"></model-viewer>
+            
+            <div class="container section-content">
                 <div class="section-header">
                     <h2 class="section-title">Сервисные решения</h2>
                     <p class="section-desc">Технологии премиального уровня для вашего комфорта</p>
                 </div>
 
-                <!-- Radiator Section -->
-                <div class="service-item reveal">
-                    <div class="service-3d radiator-stage" id="radiatorContainer">
-                        <div class="model-fallback" id="radiatorLoading">Загрузка 3D радиатора...</div>
-                        <div class="model-caption">Вращайте 3D-модель на 360°</div>
-                    </div>
-                    <div class="service-info">
-                        <h3>РЕМОНТ РАДИАТОРОВ И ИНТЕРКУЛЕРОВ</h3>
-                        <p>Профессиональная пайка, ремонт и опрессовка радиаторов любой сложности.</p>
-                        <ul class="feature-list">
-                            <li>Аргонная сварка трубок и бачков</li>
-                            <li>Мойка радиаторов с полным разбором</li>
-                            <li>Замена антифриза под давлением</li>
-                        </ul>
-                        <div class="service-btns">
-                            <button class="btn btn-primary open-modal">Записаться</button>
-                            <a href="#calculator" class="btn btn-secondary">Рассчитать стоимость</a>
+                <div class="services-grid">
+                    <!-- Card 1 -->
+                    <div class="service-card reveal">
+                        <div class="service-img-wrapper">
+                            <img src="assets/radiator.jpg" alt="Ремонт радиаторов" class="service-img">
+                        </div>
+                        <div class="service-card-info">
+                            <h3>Ремонт радиаторов и интеркулеров</h3>
+                            <p>Пайка, аргонно-дуговая сварка, опрессовка под давлением, профессиональная внутренняя и внешняя чистка.</p>
+                            <button class="btn btn-primary open-modal" data-service="Ремонт радиаторов">Записаться</button>
                         </div>
                     </div>
-                </div>
-
-                <!-- Suspension Section -->
-                <div class="service-item reverse reveal">
-                    <div class="service-3d suspension-stage" id="suspensionContainer">
-                        <div class="model-fallback" id="suspensionLoading">Загрузка 3D подвески...</div>
-                        <div class="model-caption">Вращайте 3D-модель на 360°</div>
+                    <!-- Card 2 -->
+                    <div class="service-card reveal">
+                        <div class="service-img-wrapper">
+                            <img src="assets/suspension.jpg" alt="Ремонт ходовой" class="service-img">
+                        </div>
+                        <div class="service-card-info">
+                            <h3>Диагностика и ремонт ходовой части</h3>
+                            <p>Полная проверка подвески, замена рычагов, шаровых, сайлентблоков, амортизаторов и ступичных подшипников.</p>
+                            <button class="btn btn-primary open-modal" data-service="Ремонт ходовой">Записаться</button>
+                        </div>
                     </div>
-                    <div class="service-info">
-                        <h3>ДИАГНОСТИКА И РЕМОНТ ХОДОВОЙ ЧАСТИ</h3>
-                        <p>Настройка подвески для идеальной управляемости и комфорта на любой дороге.</p>
-                        <ul class="feature-list">
-                            <li>Ремонт пневмоподвески и стоек</li>
-                            <li>Замена рычагов и сайлентблоков</li>
-                            <li>Точная диагностика люфтов</li>
-                        </ul>
-                        <div class="service-btns">
-                            <button class="btn btn-primary open-modal">Записаться</button>
-                            <a href="#calculator" class="btn btn-secondary">Рассчитать стоимость</a>
+                    <!-- Card 3 -->
+                    <div class="service-card reveal">
+                        <div class="service-img-wrapper">
+                            <img src="assets/engine.jpg" alt="Ремонт двигателя" class="service-img">
+                        </div>
+                        <div class="service-card-info">
+                            <h3>Ремонт двигателя</h3>
+                            <p>Компьютерная и механическая диагностика ДВС, замена ГРМ, устранение течей, текущий и капитальный ремонт моторов.</p>
+                            <button class="btn btn-primary open-modal" data-service="Ремонт двигателя">Записаться</button>
+                        </div>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="service-card reveal">
+                        <div class="service-img-wrapper">
+                            <img src="assets/awd.jpg" alt="Ремонт 4WD" class="service-img">
+                        </div>
+                        <div class="service-card-info">
+                            <h3>Ремонт полного привода (4WD)</h3>
+                            <p>Обслуживание и ремонт раздаточных коробок, редукторов, муфт подключения полного привода и карданных валов.</p>
+                            <button class="btn btn-primary open-modal" data-service="Ремонт 4WD">Записаться</button>
                         </div>
                     </div>
                 </div>
@@ -178,7 +124,8 @@
 
         <!-- Interactive Calculator -->
         <section id="calculator" class="calculator">
-            <div class="container">
+            <model-viewer class="section-bg-model" src="assets/engine.glb" auto-rotate rotation-per-second="15deg" disable-zoom interaction-prompt="none" loading="lazy" aria-hidden="true"></model-viewer>
+            <div class="container section-content">
                 <div class="calc-box reveal">
                     <div class="section-header">
                         <h2>Калькулятор услуг</h2>
@@ -191,37 +138,37 @@
                                 <div class="radio-cards">
                                     <label class="radio-card">
                                         <input type="radio" name="carType" value="1" checked>
-                                        <div class="card-inner">Седан</div>
+                                        <div class="card-inner">Легковой</div>
                                     </label>
                                     <label class="radio-card">
                                         <input type="radio" name="carType" value="1.2">
-                                        <div class="card-inner">Кроссовер</div>
+                                        <div class="card-inner">Внедорожник / 4WD</div>
                                     </label>
                                     <label class="radio-card">
                                         <input type="radio" name="carType" value="1.4">
-                                        <div class="card-inner">Коммерческий</div>
+                                        <div class="card-inner">Микроавтобус</div>
                                     </label>
                                 </div>
                             </div>
                             <div class="option-group">
                                 <h4>Выберите работы</h4>
                                 <div class="checkbox-grid">
-                                    <label class="check-item"><input type="checkbox" data-price="1000"><span>Опрессовка радиатора</span></label>
-                                    <label class="check-item"><input type="checkbox" data-price="2500"><span>Пайка / аргонная сварка</span></label>
-                                    <label class="check-item"><input type="checkbox" data-price="3000"><span>Мойка радиатора</span></label>
-                                    <label class="check-item"><input type="checkbox" data-price="800"><span>Диагностика ходовой</span></label>
-                                    <label class="check-item"><input type="checkbox" data-price="2500"><span>Замена амортизаторов</span></label>
-                                    <label class="check-item"><input type="checkbox" data-price="2000"><span>Замена рычагов</span></label>
+                                    <label class="check-item"><input type="checkbox" data-price="1500"><span>Опрессовка системы охлаждения</span></label>
+                                    <label class="check-item"><input type="checkbox" data-price="3500"><span>Пайка / Сварка аргоном</span></label>
+                                    <label class="check-item"><input type="checkbox" data-price="1200"><span>Диагностика ходовой части</span></label>
+                                    <label class="check-item"><input type="checkbox" data-price="2500"><span>Замена рычагов / амортизаторов</span></label>
+                                    <label class="check-item"><input type="checkbox" data-price="4500"><span>Компьютерная диагностика ДВС</span></label>
+                                    <label class="check-item"><input type="checkbox" data-price="8000"><span>Обслуживание муфты 4WD / редуктора</span></label>
                                 </div>
                             </div>
                         </div>
                         <div class="calc-result">
                             <div class="price-display">
-                                <small>Предварительная стоимость</small>
+                                <small>Ориентировочная стоимость</small>
                                 <span id="totalPrice">0</span>
                                 <span style="font-size: 2rem; color: var(--accent-orange);">₽</span>
                             </div>
-                            <button class="btn btn-primary btn-large open-modal" style="width: 100%; padding: 20px;">Записаться в сервис</button>
+                            <button class="btn btn-primary btn-large open-modal" style="width: 100%; padding: 20px;">Записаться к Виталию Владимировичу</button>
                         </div>
                     </div>
                 </div>
@@ -229,7 +176,8 @@
         </section>
         <!-- Smart Online Diagnostician -->
         <section id="diagnostician" class="diagnostician">
-            <div class="container">
+            <model-viewer class="section-bg-model" src="assets/suspension.glb" auto-rotate rotation-per-second="15deg" disable-zoom interaction-prompt="none" loading="lazy" aria-hidden="true"></model-viewer>
+            <div class="container section-content">
                 <div class="diag-box reveal">
                     <div class="section-header">
                         <h2>Умный экспресс-диагност</h2>
@@ -245,13 +193,13 @@
                                     <div class="diag-card-icon">
                                         <span style="font-size: 44px;">❄️</span>
                                     </div>
-                                    <span>Радиатор и охлаждение</span>
+                                    <span>Радиаторы и интеркулеры</span>
                                 </div>
-                                <div class="diag-card" data-node="turbo">
+                                <div class="diag-card" data-node="chassis">
                                     <div class="diag-card-icon">
-                                        <span style="font-size: 44px;">🌀</span>
+                                        <span style="font-size: 44px;">🚗</span>
                                     </div>
-                                    <span>Интеркулер и турбина</span>
+                                    <span>Ходовая часть</span>
                                 </div>
                                 <div class="diag-card" data-node="engine">
                                     <div class="diag-card-icon">
@@ -259,11 +207,11 @@
                                     </div>
                                     <span>Двигатель</span>
                                 </div>
-                                <div class="diag-card" data-node="chassis">
+                                <div class="diag-card" data-node="awd">
                                     <div class="diag-card-icon">
-                                        <span style="font-size: 44px;">🚗</span>
+                                        <span style="font-size: 44px;">🔄</span>
                                     </div>
-                                    <span>Ходовая часть</span>
+                                    <span>Полный привод 4WD</span>
                                 </div>
                             </div>
                         </div>
@@ -313,30 +261,37 @@
             <div class="footer-grid">
                 <div class="footer-info">
                     <h3 class="logo-text">DRAGON <span>SERVICE</span></h3>
-                    <p>Премиальное техническое обслуживание и тюнинг.<br>
-                    Специалист: Виталий Владимирович<br>
-                    Москва, Проектируемый проезд, 42<br>
-                    Ежедневно: 09:00 — 21:00</p>
+                    <div class="master-block">
+                        <div class="master-photo-wrapper">
+                            <img src="assets/master.jpg" alt="Виталий Владимирович" class="master-photo">
+                        </div>
+                        <div class="master-info">
+                            <p><strong>Виталий Владимирович</strong><br>
+                            Ведущий технический специалист<br>
+                            г. Ессентуки<br>
+                            Ежедневно: 09:00 — 21:00</p>
+                        </div>
+                    </div>
                 </div>
                 <div class="footer-social">
-                    <h4>Мы в соцсетях</h4>
-                    <a href="#">Telegram</a>
-                    <a href="#">WhatsApp</a>
-                    <a href="#">YouTube</a>
+                    <h4>Мессенджеры</h4>
+                    <a href="https://max.ru" target="_blank" class="write-max-btn">Написать в MAX</a>
+                    <a href="https://t.me/dragon_service" target="_blank">Telegram</a>
+                    <a href="https://wa.me/79281158077" target="_blank">WhatsApp</a>
                 </div>
                 <div class="footer-contacts">
-                    <h4>Связаться с нами</h4>
+                    <h4>Связаться напрямую</h4>
                     <div class="result-btns" style="margin-top: 0;">
                         <button class="btn btn-max write-max-btn">Написать в MAX</button>
                         <a href="tel:+79281158077" class="btn btn-call">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                            Позвонить 8 (928) 115-80-77
+                            8 (928) 115-80-77
                         </a>
                     </div>
                 </div>
             </div>
             <div class="footer-legal">
-                <p>&copy; 2026 Dragon Service. Инженерное искусство в деталях.</p>
+                <p>&copy; 2026 Dragon Service. Профессиональный сервис в Ессентуках.</p>
             </div>
         </div>
     </footer>
