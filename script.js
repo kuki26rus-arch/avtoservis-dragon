@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();
-            const textToCopy = "89281158077";
+            const textToCopy = "8 (928) 115-80-77";
             copyToClipboard(textToCopy);
             showNotification('Номер 8 (928) 115-80-77 скопирован!');
             setTimeout(() => {
@@ -220,7 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (diagBookMax) {
         diagBookMax.addEventListener('click', () => {
             const text = `Диагноз с сайта Dragon Service:\nУзел: ${diagData[selectedNode].title}\nСимптом: ${selectedSymptom.text}\nВероятная причина: ${selectedSymptom.cause}\nОриентировочная цена: ${selectedSymptom.price}`;
-            copyToClipboard(`${text}\nНомер: 89281158077`);
+            copyToClipboard(`${text}\nНомер: 8 (928) 115-80-77`);
             showNotification('Диагноз и номер скопированы!');
             setTimeout(() => window.open('https://max.ru', '_blank'), 500);
         });
@@ -260,11 +260,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (sendMaxResultBtn) {
         sendMaxResultBtn.addEventListener('click', () => {
-            copyToClipboard(`${lastGeneratedMessage}\nНомер: 89281158077`);
+            copyToClipboard(`${lastGeneratedMessage}\nНомер: 8 (928) 115-80-77`);
             showNotification('Текст заявки и номер 8 (928) 115-80-77 скопированы!');
             setTimeout(() => {
                 window.open('https://max.ru', '_blank');
             }, 500);
+        });
+    }
+
+    // --- Toast Banner Logic ---
+    const toastBanner = document.getElementById('toastBanner');
+    const closeToastBtn = document.querySelector('.close-toast');
+    let toastShown = false;
+
+    window.addEventListener('scroll', () => {
+        if (toastShown) return;
+
+        const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+        if (scrollPercent > 45) {
+            toastBanner.classList.add('show');
+            toastShown = true;
+        }
+    });
+
+    if (closeToastBtn) {
+        closeToastBtn.addEventListener('click', () => {
+            toastBanner.classList.remove('show');
         });
     }
 });

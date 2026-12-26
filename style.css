@@ -50,7 +50,7 @@ html {
 
 .section-content {
     position: relative;
-    z-index: 1;
+    z-index: 2;
 }
 
 section {
@@ -67,6 +67,7 @@ section {
 }
 
 .service-card {
+    position: relative;
     background: var(--bg-card);
     border-radius: 20px;
     overflow: hidden;
@@ -74,7 +75,7 @@ section {
     transition: var(--transition);
     display: flex;
     flex-direction: column;
-    height: 100%;
+    height: 400px; /* Fixed height for overlay design */
 }
 
 .service-card:hover {
@@ -84,9 +85,23 @@ section {
 }
 
 .service-img-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
-    height: 250px;
-    overflow: hidden;
+    height: 100%;
+    z-index: 1;
+}
+
+.service-img-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(30, 36, 43, 0.2) 0%, rgba(30, 36, 43, 0.95) 85%);
+    z-index: 2;
 }
 
 .service-img {
@@ -101,31 +116,37 @@ section {
 }
 
 .service-card-info {
+    position: relative;
+    z-index: 3;
     padding: 30px;
-    flex-grow: 1;
+    margin-top: auto;
     display: flex;
     flex-direction: column;
 }
 
 .service-card-info h3 {
-    font-size: 1.4rem;
-    margin-bottom: 15px;
-    color: var(--accent-emerald);
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+    color: #FFFFFF; /* High contrast white */
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
     text-transform: none;
     letter-spacing: normal;
 }
 
 .service-card-info p {
-    color: var(--text-gray);
-    font-size: 0.95rem;
+    color: #E2E8F0; /* Brighter gray for readability */
+    font-size: 1rem;
     margin-bottom: 25px;
-    line-height: 1.5;
+    line-height: 1.4;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
 }
 
 .service-card-info .btn {
-    margin-top: auto;
     align-self: flex-start;
 }
+
+/* 3D Hologram Styles */
+/* Handled by .section-bg-model and .section-content above */
 
 /* Master Block */
 .master-block {
@@ -133,6 +154,8 @@ section {
     align-items: center;
     gap: 20px;
     margin-top: 25px;
+    position: relative;
+    z-index: 2;
 }
 
 .master-photo-wrapper {
@@ -415,11 +438,13 @@ h1, h2, h3, .logo-text {
 
     .contact-group {
         gap: 8px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
     }
 
     .btn {
-        padding: 8px 12px;
-        font-size: 0.7rem;
+        padding: 12px 16px;
+        font-size: 0.85rem;
     }
 
     section {
@@ -799,6 +824,15 @@ model-viewer {
     font-size: 0.9rem;
 }
 
+.footer-phrase {
+    margin-top: 15px;
+    font-family: 'Exo 2', sans-serif;
+    font-style: italic;
+    opacity: 0.7;
+    letter-spacing: 1px;
+    color: var(--accent-emerald);
+}
+
 /* Modal & Form */
 .modal {
     position: fixed;
@@ -1115,4 +1149,142 @@ model-viewer {
     .header-container { height: 70px; }
     .logo-text { font-size: 1rem; }
     .nav { display: none; }
+}
+
+/* Toast Banner */
+.toast-banner {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--bg-card);
+    border: 1px solid var(--accent-emerald);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    z-index: 2600;
+    transform: translateY(150%);
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    max-width: 380px;
+    width: calc(100% - 40px);
+}
+
+.toast-banner.show {
+    transform: translateY(0);
+}
+
+.toast-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+}
+
+.toast-icon {
+    font-size: 2rem;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.toast-text {
+    flex-grow: 1;
+}
+
+.toast-text strong {
+    display: block;
+    font-size: 1rem;
+    color: var(--text-main);
+}
+
+.toast-text span {
+    font-size: 0.85rem;
+    color: var(--text-gray);
+}
+
+.toast-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 0.75rem;
+}
+
+.close-toast {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: var(--bg-deep);
+    border: 1px solid var(--border-titan);
+    color: var(--text-gray);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+/* Mobile Polish */
+@media (max-width: 767px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .service-card {
+        height: auto;
+        min-height: 350px;
+    }
+
+    .service-card-info h3 {
+        font-size: 1.4rem;
+    }
+
+    .service-card-info p {
+        font-size: 0.9rem;
+    }
+
+    .toast-banner {
+        right: 20px;
+        bottom: 20px;
+        padding: 15px;
+    }
+
+    .hero-text-block h1 {
+        font-size: 2rem;
+        word-wrap: break-word;
+        hyphens: auto;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .master-block {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .master-photo-wrapper {
+        width: 80px;
+        height: 80px;
+    }
+
+    /* Prevent clipping for long words like 'интеркулеров' */
+    h1, h2, h3 {
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+}
+
+html, body {
+    overflow-x: hidden;
+    position: relative;
+    width: 100%;
 }
