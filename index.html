@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dragon Service | Премиальный автосервис в Волгодонске</title>
+    <meta name="description" content="Инженерная студия автосервиса Dragon Service в г. Волгодонск.">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;800&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Three.js and OrbitControls -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+</head>
+<body>
+    <!-- Background Particles Canvas (strictly z-index: 0, opacity 0.22) -->
+    <canvas id="bg-particles"></canvas>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <img src="./assets/logo.jpg" alt="Dragon Logo">
+                <span class="logo-text">DRAGON <span>SERVICE</span></span>
+            </div>
+            <nav class="nav">
+                <a href="#services">Услуги</a>
+                <a href="#booking">Запись</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+            <div class="header-contacts">
+                <a href="https://max.ru" target="_blank" class="btn-max">Написать в MAX</a>
+                <a href="tel:+79281158077" class="btn-call">8 (928) 115-80-77</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <!-- Left: Text & Buttons -->
+                <div class="hero-content">
+                    <h1>Инженерный подход к ремонту авто</h1>
+                    <p class="hero-offer">Профессиональный ремонт и обслуживание в г. Волгодонск.</p>
+                    <div class="hero-actions">
+                        <a href="#booking" class="btn btn-primary">Записаться онлайн</a>
+                        <a href="#services" class="btn btn-outline">Наши услуги</a>
+                    </div>
+                </div>
+                <!-- Right: 3D Podium -->
+                <div class="hero-3d-podium">
+                    <div class="glass-container">
+                        <div id="canvas-container" class="canvas-wrapper"></div>
+                        <div class="model-tabs">
+                            <button class="tab-btn active" data-model="./assets/radiator.glb">Радиатор</button>
+                            <button class="tab-btn" data-model="./assets/engine.glb">Двигатель</button>
+                            <button class="tab-btn" data-model="./assets/suspension.glb">Подвеска</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services">
+            <div class="container">
+                <h2 class="section-title">Наши услуги</h2>
+                <div class="services-grid">
+                    <!-- Service 1 -->
+                    <div class="service-card glass-card">
+                        <img src="./assets/radiator.jpg" alt="Ремонт радиаторов и интеркулеров" class="service-image">
+                        <div class="service-content">
+                            <h3>Ремонт радиаторов и интеркулеров</h3>
+                            <button class="btn btn-primary btn-book" data-service="Ремонт радиаторов и интеркулеров">Записаться на эту услугу</button>
+                        </div>
+                    </div>
+                    <!-- Service 2 -->
+                    <div class="service-card glass-card">
+                        <img src="./assets/suspension.jpg" alt="Диагностика и ремонт ходовой части" class="service-image">
+                        <div class="service-content">
+                            <h3>Диагностика и ремонт ходовой части</h3>
+                            <button class="btn btn-primary btn-book" data-service="Диагностика и ремонт ходовой части">Записаться на эту услугу</button>
+                        </div>
+                    </div>
+                    <!-- Service 3 -->
+                    <div class="service-card glass-card">
+                        <img src="./assets/engine.jpg" alt="Капитальный и текущий ремонт двигателя" class="service-image">
+                        <div class="service-content">
+                            <h3>Капитальный и текущий ремонт двигателя</h3>
+                            <button class="btn btn-primary btn-book" data-service="Капитальный и текущий ремонт двигателя">Записаться на эту услугу</button>
+                        </div>
+                    </div>
+                    <!-- Service 4 -->
+                    <div class="service-card glass-card">
+                        <img src="./assets/awd.jpg" alt="Обслуживание и ремонт полного привода 4WD" class="service-image">
+                        <div class="service-content">
+                            <h3>Обслуживание и ремонт полного привода 4WD</h3>
+                            <button class="btn btn-primary btn-book" data-service="Обслуживание и ремонт полного привода 4WD">Записаться на эту услугу</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Form Section -->
+        <section id="booking" class="booking">
+            <div class="container">
+                <div class="booking-glass-box">
+                    <h2 class="section-title">Онлайн-запись и расчёт</h2>
+                    <form id="booking-form" class="custom-form">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Ваше имя" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" name="phone" placeholder="Телефон" required>
+                        </div>
+                        
+                        <!-- Custom Dropdown -->
+                        <div class="form-group custom-dropdown-container">
+                            <div class="custom-dropdown" id="service-dropdown">
+                                <span class="selected-value">Выберите услугу</span>
+                                <div class="dropdown-arrow"></div>
+                            </div>
+                            <div class="dropdown-list" id="service-list">
+                                <div class="dropdown-item" data-value="Ремонт радиаторов и интеркулеров">Ремонт радиаторов и интеркулеров</div>
+                                <div class="dropdown-item" data-value="Диагностика и ремонт ходовой части">Диагностика и ремонт ходовой части</div>
+                                <div class="dropdown-item" data-value="Капитальный и текущий ремонт двигателя">Капитальный и текущий ремонт двигателя</div>
+                                <div class="dropdown-item" data-value="Обслуживание и ремонт полного привода 4WD">Обслуживание и ремонт полного привода 4WD</div>
+                            </div>
+                            <input type="hidden" name="service" id="hidden-service-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <textarea name="comment" placeholder="Комментарий (необязательно)"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-submit">Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contacts" class="footer">
+        <div class="container footer-grid">
+            <div class="footer-contact">
+                <h3>DRAGON SERVICE</h3>
+                <p>г. Волгодонск (Ростовская область)</p>
+                <div class="master-info">
+                    <p>Мастер: <strong>Виталий Владимирович</strong></p>
+                    <a href="tel:+79281158077" class="footer-phone">8 (928) 115-80-77</a>
+                    <br>
+                    <a href="https://max.ru" target="_blank" class="btn-max footer-max">Написать в MAX</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p class="engineering-phrase">Точность диагностики — залог надёжности каждого узла.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Banner -->
+    <div id="toast-banner" class="toast-banner">
+        <div class="toast-content">
+            <p>Заявка успешно отправлена! Виталий Владимирович свяжется с вами в ближайшее время.</p>
+            <button class="toast-close">&times;</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
