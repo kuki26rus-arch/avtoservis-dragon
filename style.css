@@ -388,22 +388,30 @@ h1, h2, h3, h4 {
 /* Custom Dropdown */
 .custom-dropdown-container {
     position: relative;
+    z-index: 9999;
 }
 
 .custom-dropdown {
     width: 100%;
-    padding: 16px 20px;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid var(--glass-border);
+    padding: 20px 24px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--primary);
     border-radius: 12px;
     color: #fff;
     font-family: var(--font-body);
-    font-size: 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
     cursor: pointer;
     display: flex;
     justify-content: space-between;
     align-items: center;
     user-select: none;
+    transition: all 0.3s ease;
+}
+
+.custom-dropdown:hover {
+    background: rgba(0, 0, 0, 0.7);
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
 }
 
 .custom-dropdown.active {

@@ -85,30 +85,78 @@ document.addEventListener('DOMContentLoaded', () => {
                 scene.remove(currentModel);
                 currentModel = null;
             }
-            loader.load(path, (gltf) => {
-                currentModel = gltf.scene;
-                
-                // Centering & Scaling via Box3
-                const box = new THREE.Box3().setFromObject(currentModel);
-                const center = box.getCenter(new THREE.Vector3());
-                const size = box.getSize(new THREE.Vector3());
-                const maxDim = Math.max(size.x, size.y, size.z);
-                
-                // Target size ~ 2.2 units
-                const scale = 2.2 / maxDim;
-                currentModel.scale.set(scale, scale, scale);
-                currentModel.position.sub(center.multiplyScalar(scale));
+            loader.load(
+                path, 
+                (gltf) => {
+                    currentModel = gltf.scene;
+                    
+                    // Centering & Scaling via Box3
+                    const box = new THREE.Box3().setFromObject(currentModel);
+                    const center = box.getCenter(new THREE.Vector3());
+                    const size = box.getSize(new THREE.Vector3());
+                    const maxDim = Math.max(size.x, size.y, size.z);
+                    
+                    // Target size ~ 2.2 units
+                    const scale = 2.2 / maxDim;
+                    currentModel.scale.set(scale, scale, scale);
+                    currentModel.position.sub(center.multiplyScalar(scale));
 
-                // Add metallic reflection tweak if materials exist
-                currentModel.traverse((child) => {
-                    if (child.isMesh && child.material) {
-                        child.material.metalness = 0.6;
-                        child.material.roughness = 0.4;
-                    }
-                });
+                    // Add metallic reflection tweak if materials exist
+                    currentModel.traverse((child) => {
+                        if (child.isMesh && child.material) {
+                            child.material.metalness = 0.6;
+                            child.material.roughness = 0.4;
+                        }
+                    });
 
-                scene.add(currentModel);
+                    scene.add(currentModel);
+                },
+                undefined,
+                (error) => {
+                    console.error('Error loading model, showing fallback:', error);
+                    createFallbackModel();
+                }
+            );
+        }
+
+        function createFallbackModel() {
+            if (currentModel) {
+                scene.remove(currentModel);
+            }
+            
+            const fallbackGroup = new THREE.Group();
+            
+            // Material
+            const material = new THREE.MeshStandardMaterial({
+                color: 0x888888,
+                metalness: 0.9,
+                roughness: 0.1,
+                emissive: 0x10b981,
+                emissiveIntensity: 0.2
             });
+            
+            // Torus (outer ring)
+            const torusGeo = new THREE.TorusGeometry(1, 0.2, 16, 32);
+            const torus = new THREE.Mesh(torusGeo, material);
+            fallbackGroup.add(torus);
+            
+            // Cylinder (inner hub)
+            const cylinderGeo = new THREE.CylinderGeometry(0.4, 0.4, 0.5, 32);
+            const cylinder = new THREE.Mesh(cylinderGeo, material);
+            cylinder.rotation.x = Math.PI / 2;
+            fallbackGroup.add(cylinder);
+            
+            // Spokes
+            for(let i = 0; i < 6; i++) {
+                const spokeGeo = new THREE.CylinderGeometry(0.1, 0.1, 1, 16);
+                const spoke = new THREE.Mesh(spokeGeo, material);
+                spoke.rotation.z = (Math.PI / 3) * i;
+                spoke.rotation.x = Math.PI / 2;
+                fallbackGroup.add(spoke);
+            }
+            
+            currentModel = fallbackGroup;
+            scene.add(currentModel);
         }
 
         // Initial load
